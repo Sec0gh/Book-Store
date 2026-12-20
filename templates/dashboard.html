@@ -1,0 +1,24 @@
+<div>
+    {% if posts %}
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for post in posts %}
+                <li class="post" style="margin-bottom: 1.5rem;">
+                    <a href="{{ url_for('post.view_post', post_id=post[0]) }}" style="text-decoration: none;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            {% if post[-1] %}
+                                <img src="{{ url_for('misc.get_image') }}?image={{ post[-1] }}" alt="Profile" class="icon" width="32" height="32" style="border-radius: 50%; object-fit: cover;">
+                            {% else %}
+                                <img src="{{ url_for('misc.get_image') }}?image=default-profile.png" alt="Profile" class="icon" width="32" height="32" style="border-radius: 50%; object-fit: cover;">
+                            {% endif %}
+                            <strong style="color: var(--gray-color);">{{ post[-2] }}</strong>
+                        </div>
+                        <h3>{{ post[1] }}</h3>
+                        <p style="color: var(--gray-color);">{{ post[2][:120] }}{% if post[2]|length > 120 %}...{% endif %}</p>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info">No posts found.</div>
+    {% endif %}
+</div>
