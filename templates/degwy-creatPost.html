@@ -1,0 +1,16 @@
+<script>
+document.getElementById("previewBtn").addEventListener("click", function() {
+    const form = document.getElementById("postForm");
+    const formData = new FormData(form);
+
+    fetch("{{ url_for('misc.preview_post') }}", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(html => {
+        document.getElementById("previewBox").style.display = "block";
+        document.getElementById("previewContent").innerHTML = html;
+    });
+});
+</script>
